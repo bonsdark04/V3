@@ -3,10 +3,10 @@ const router = express.Router();
 const controller = require("../controllers/comment.controller");
 const authMiddleware = require("../../middlewares/client/apiAuth.middleware");
 const permissionMiddleware = require("../../middlewares/client/permission.middleware");
-const { commentLimiter } = require('../../middlewares/rateLimiter');
+
 
 // Routes cơ bản
-router.post("/create", commentLimiter, authMiddleware.requireAuth, controller.create);
+router.post("/create", authMiddleware.requireAuth, controller.create);
 router.get("/product/:product_id", controller.getByProduct);
 router.put("/:id", authMiddleware.requireAuth, controller.update);
 router.delete("/:id", authMiddleware.requireAuth, permissionMiddleware.checkCommentPermission('delete'), controller.delete);

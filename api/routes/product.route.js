@@ -3,10 +3,10 @@ const router = express.Router();
 const controller = require("../controllers/product.controller");
 const permissionMiddleware = require("../../middlewares/client/permission.middleware");
 
-// Routes cần quyền xem sản phẩm
-router.get("/", permissionMiddleware.checkProductPermission('view'), controller.index);
-router.get("/categories", permissionMiddleware.checkCategoryPermission('view'), controller.categories);
-router.get("/:slugProduct", permissionMiddleware.checkProductPermission('view'), controller.detail);
-router.get("/category/:slugCategory", permissionMiddleware.checkCategoryPermission('view'), controller.category);
+// Routes không cần quyền - ai cũng có thể xem
+router.get("/", controller.index);
+router.get("/categories", controller.categories);
+router.get("/:slugProduct", controller.detail);
+router.get("/category/:slugCategory", controller.category);
 
 module.exports = router;

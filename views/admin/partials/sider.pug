@@ -35,16 +35,16 @@
           a(href=`/${prefixAdmin}/comments/violations`) Comments vi phạm 
       
       //- Chat hỗ trợ (cần quyền chat_use)
-      if(role && role.permission && role.permission.includes("chat_use"))  
-        li
-          a(href=`/${prefixAdmin}/chat/support`) 
-            i.fas.fa-headset.mr-1
-            | Hỗ trợ khách hàng
+      //- if(role && role.permission && role.permission.includes("chat_use"))  
+      //-   li
+      //-     a(href=`/${prefixAdmin}/chat/support`) 
+      //-       i.fas.fa-headset.mr-1
+      //-       | Hỗ trợ khách hàng
       
       //- Bán hàng quét mã (cần quyền sales_qr_scan)
-      if(role && role.permission && role.permission.includes("sales_qr_scan"))  
-        li
-          a(href=`/${prefixAdmin}/pos`) Bán hàng (Quét mã)
+      //- if(role && role.permission && role.permission.includes("sales_qr_scan"))  
+      //-   li
+      //-     a(href=`/${prefixAdmin}/pos`) Bán hàng (Quét mã)
       
       //- Cài đặt chung (luôn hiển thị cho admin)
       li

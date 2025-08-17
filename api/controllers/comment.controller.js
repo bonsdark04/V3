@@ -1,7 +1,7 @@
 const Comment = require("../../models/comment.model");
 const Product = require("../../models/product.model");
 const User = require("../../models/user.model");
-const { commentLimiter } = require("../../middlewares/rateLimiter");
+
 
 // Hàm kiểm tra comment có vi phạm hay không
 function checkCommentViolation(content) {
